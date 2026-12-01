@@ -1,0 +1,360 @@
+{
+  "ocsvm": {
+    "nu": 0.01,
+    "gamma": "scale",
+    "taille_apprentissage": 20000,
+    "nb_vecteurs_support": 220,
+    "duree_s": 121.8
+  },
+  "normalisation": "rang",
+  "alpha": 0.9,
+  "auc_pr_validation_hybride": 0.40940194605376795,
+  "seuil_fixe": 0.999067595039454,
+  "reference_v2": [
+    0.6481344074191294,
+    0.708945392291964
+  ],
+  "k": {
+    "Seuil adaptatif SOM v1": 6.5,
+    "Seuil adaptatif SOM v2 (robuste)": 9.75
+  },
+  "lots_test": {
+    "Seuil adaptatif SOM v1": [
+      {
+        "lot": 0,
+        "nb_transactions": 371878,
+        "seuil": 0.9990612644533989,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 1,
+        "nb_transactions": 420109,
+        "seuil": 0.9990074870487385,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 2,
+        "nb_transactions": 95699,
+        "seuil": 0.999606657046679,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 3,
+        "nb_transactions": 16898,
+        "seuil": 0.9996540363659627,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 4,
+        "nb_transactions": 14392,
+        "seuil": 0.9996926562936032,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 5,
+        "nb_transactions": 22839,
+        "seuil": 0.999700301927295,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 6,
+        "nb_transactions": 44983,
+        "seuil": 0.9995022816601147,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 7,
+        "nb_transactions": 54202,
+        "seuil": 0.999494228417249,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 8,
+        "nb_transactions": 39306,
+        "seuil": 0.9995644504921783,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 9,
+        "nb_transactions": 50284,
+        "seuil": 0.9994498848036902,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 10,
+        "nb_transactions": 27309,
+        "seuil": 0.9997175232237824,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 11,
+        "nb_transactions": 7406,
+        "seuil": 0.9998432048166572,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 12,
+        "nb_transactions": 14575,
+        "seuil": 0.9998103071036295,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 13,
+        "nb_transactions": 44898,
+        "seuil": 0.9994082837657106,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 14,
+        "nb_transactions": 21972,
+        "seuil": 0.9998046090505904,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 15,
+        "nb_transactions": 1936,
+        "seuil": 0.9999996904725265,
+        "methode": "SOM",
+        "poids_local": null
+      },
+      {
+        "lot": 16,
+        "nb_transactions": 50,
+        "seuil": 0.9999996904725265,
+        "methode": "DERNIER_SEUIL_CONNU",
+        "poids_local": null
+      }
+    ],
+    "Seuil adaptatif SOM v2 (robuste)": [
+      {
+        "lot": 0,
+        "nb_transactions": 371878,
+        "seuil": 0.9985750039460338,
+        "methode": "SOM",
+        "poids_local": 0.8814823242738422
+      },
+      {
+        "lot": 1,
+        "nb_transactions": 420109,
+        "seuil": 0.999096512396031,
+        "methode": "SOM",
+        "poids_local": 0.8936416873533585
+      },
+      {
+        "lot": 2,
+        "nb_transactions": 95699,
+        "seuil": 0.999709146825174,
+        "methode": "SOM",
+        "poids_local": 0.6568267455507587
+      },
+      {
+        "lot": 3,
+        "nb_transactions": 16898,
+        "seuil": 0.9995150834297011,
+        "methode": "SOM",
+        "poids_local": 0.25259350055308083
+      },
+      {
+        "lot": 4,
+        "nb_transactions": 14392,
+        "seuil": 0.9993804645158314,
+        "methode": "SOM",
+        "poids_local": 0.2235060255932414
+      },
+      {
+        "lot": 5,
+        "nb_transactions": 22839,
+        "seuil": 0.9996761559813997,
+        "methode": "SOM",
+        "poids_local": 0.3135545518197669
+      },
+      {
+        "lot": 6,
+        "nb_transactions": 44983,
+        "seuil": 0.9996677086590551,
+        "methode": "SOM",
+        "poids_local": 0.4735900108440458
+      },
+      {
+        "lot": 7,
+        "nb_transactions": 54202,
+        "seuil": 0.999760511507693,
+        "methode": "SOM",
+        "poids_local": 0.5201627607915396
+      },
+      {
+        "lot": 8,
+        "nb_transactions": 39306,
+        "seuil": 0.9994571594051577,
+        "methode": "SOM",
+        "poids_local": 0.4401272030994558
+      },
+      {
+        "lot": 9,
+        "nb_transactions": 50284,
+        "seuil": 0.9993293895035443,
+        "methode": "SOM",
+        "poids_local": 0.5014159786207172
+      },
+      {
+        "lot": 10,
+        "nb_transactions": 27309,
+        "seuil": 0.9996109774314268,
+        "methode": "SOM",
+        "poids_local": 0.3532447709839734
+      },
+      {
+        "lot": 11,
+        "nb_transactions": 7406,
+        "seuil": 0.9994167802677597,
+        "methode": "SOM",
+        "poids_local": 0.1290109047834721
+      },
+      {
+        "lot": 12,
+        "nb_transactions": 14575,
+        "seuil": 0.9994370710388498,
+        "methode": "SOM",
+        "poids_local": 0.2257065427797135
+      },
+      {
+        "lot": 13,
+        "nb_transactions": 44898,
+        "seuil": 0.9995083248508362,
+        "methode": "SOM",
+        "poids_local": 0.47311850618558876
+      },
+      {
+        "lot": 14,
+        "nb_transactions": 21972,
+        "seuil": 0.9995404259455449,
+        "methode": "SOM",
+        "poids_local": 0.30528538876229644
+      },
+      {
+        "lot": 15,
+        "nb_transactions": 1936,
+        "seuil": 0.9995655157935628,
+        "methode": "SOM",
+        "poids_local": 0.03727664818237831
+      },
+      {
+        "lot": 16,
+        "nb_transactions": 50,
+        "seuil": 0.9995655157935628,
+        "methode": "DERNIER_SEUIL_CONNU",
+        "poids_local": null
+      }
+    ]
+  },
+  "H1": [
+    {
+      "modele": "Isolation Forest (seul)",
+      "precision": 0.7403043691703486,
+      "rappel": 0.3548235294117647,
+      "f1": 0.4797200572610148,
+      "auc_roc": 0.9629339519429283,
+      "auc_pr": 0.46627829606408,
+      "far_rappel_90": 0.12393148657357335,
+      "seuil_validation": 0.6362071954888743
+    },
+    {
+      "modele": "Autoencodeur (seul)",
+      "precision": 0.38244912790697677,
+      "rappel": 0.49529411764705883,
+      "f1": 0.4316177978265327,
+      "auc_roc": 0.9917114969553695,
+      "auc_pr": 0.24493227008584462,
+      "far_rappel_90": 0.01714362395398582,
+      "seuil_validation": 0.10372740030288696
+    },
+    {
+      "modele": "One-Class SVM (baseline)",
+      "precision": 0.9296987087517934,
+      "rappel": 0.1524705882352941,
+      "f1": 0.2619769557307459,
+      "auc_roc": 0.9474699776359359,
+      "auc_pr": 0.5923495535307296,
+      "far_rappel_90": 0.2146420289179629,
+      "seuil_validation": 7.002814992140898
+    },
+    {
+      "modele": "Hybride IF + AE (pondéré)",
+      "precision": 0.8251242657026661,
+      "rappel": 0.42964705882352944,
+      "f1": 0.5650626643973388,
+      "auc_roc": 0.9724007015984203,
+      "auc_pr": 0.5129046374845128,
+      "far_rappel_90": 0.09152453302005809,
+      "seuil_validation": 0.999067595039454
+    },
+    {
+      "modele": "Hybride IF + AE (empilement)",
+      "precision": 0.4571554770318021,
+      "rappel": 0.48705882352941177,
+      "f1": 0.47163362952836635,
+      "auc_roc": 0.9922763813380644,
+      "auc_pr": 0.3098263496802517,
+      "far_rappel_90": 0.01756387777765278,
+      "seuil_validation": 0.9910342417044327
+    }
+  ],
+  "H2": [
+    {
+      "strategie": "Seuil fixe (baseline)",
+      "precision": 0.8251242657026661,
+      "rappel": 0.42964705882352944,
+      "f1": 0.5650626643973388,
+      "mcc": 0.5944919954941368,
+      "far": 0.0003109717586216317,
+      "alertes_par_lot": 130.1764705882353,
+      "ecart_type_alertes_par_lot": 37.84214161039118,
+      "cout_pondere": 121587.0,
+      "stabilite_seuil": 1.0
+    },
+    {
+      "strategie": "Seuil adaptatif SOM v1",
+      "precision": 0.8245614035087719,
+      "rappel": 0.188,
+      "f1": 0.30618892508143325,
+      "mcc": 0.39291898044710427,
+      "far": 0.00013660258130665994,
+      "alertes_par_lot": 57.0,
+      "ecart_type_alertes_par_lot": 58.433471471711265,
+      "cout_pondere": 172720.0,
+      "stabilite_seuil": 0.7295635330440202
+    },
+    {
+      "strategie": "Seuil adaptatif SOM v2 (robuste)",
+      "precision": 0.7929799426934098,
+      "rappel": 0.2604705882352941,
+      "f1": 0.39213602550478216,
+      "mcc": 0.4535505088696877,
+      "far": 0.0002322243882213219,
+      "alertes_par_lot": 82.11764705882354,
+      "ecart_type_alertes_par_lot": 74.72607415868674,
+      "cout_pondere": 157439.0,
+      "stabilite_seuil": 0.945587425574141
+    }
+  ],
+  "couts": {
+    "faux_negatif": 50.0,
+    "faux_positif": 1.0
+  },
+  "duree_s": 192.4
+}

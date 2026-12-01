@@ -1,0 +1,30 @@
+# API SentiPool (FastAPI + modèles Isolation Forest / autoencodeur).
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# PyTorch en version CPU : bien plus léger que la version CUDA.
+# Si l'index CPU ne répond pas, repli sur PyPI (image plus lourde, même comportement).
+RUN pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu \
+    || pip install torch==2.15.0
+
+COPY requirements-prod.txt .
+RUN pip install -r requirements-prod.txt
+
+# Code et artefacts du modèle (la base de données est montée à part, dans /app/donnees).
+COPY api ./api
+COPY ml ./ml
+COPY artefacts ./artefacts
+COPY data/processed/rapport_evaluation.json ./data/processed/rapport_evaluation.json
+
+# Utilisateur sans privilèges
+RUN useradd --create-home sentipool && mkdir -p /app/donnees && chown -R sentipool /app
+USER sentipool
+
+EXPOSE 8000
+# --root-path /api : l'API est servie sous https://<domaine>/api (Caddy retire le préfixe).
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--root-path", "/api", "--proxy-headers", "--forwarded-allow-ips", "*"]

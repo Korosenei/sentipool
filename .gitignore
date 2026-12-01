@@ -1,0 +1,23 @@
+# Environnement
+.venv/
+wheels/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# Données (trop volumineuses pour Git) : seul le rapport d'évaluation, lu par l'API, est conservé
+data/raw/*
+data/processed/*
+!data/processed/rapport_evaluation.json
+!**/.gitkeep
+# Les artefacts du modèle (3 Mo) sont versionnés : l'API en a besoin pour démarrer sur le serveur.
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/tsconfig.tsbuildinfo
+frontend/next-env.d.ts
+# Secrets et réglages du serveur
+.env
+# Bases SQLite (comptes et décisions : jamais sur GitHub)
+sentipool.db*
+donnees/

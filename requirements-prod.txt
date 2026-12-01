@@ -1,0 +1,14 @@
+# Dépendances de l'API en production (serveur Linux, sans carte graphique).
+# PyTorch est installé à part, en version CPU, par deploiement/Dockerfile.api.
+# Versions alignées sur requirements.txt (environnement de développement).
+fastapi==0.141.1
+fastapi_offline==1.7.7
+uvicorn==0.53.0
+SQLAlchemy==2.1.9
+pydantic==2.13.5
+PyJWT==2.15.1
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+joblib==1.6.0
+MiniSom==2.3.6

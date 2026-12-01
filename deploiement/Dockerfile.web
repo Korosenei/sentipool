@@ -1,0 +1,22 @@
+# Interface SentiPool (Next.js).
+# NEXT_PUBLIC_API_URL est figée au moment de la construction : on passe l'adresse publique de l'API.
+FROM node:22-alpine AS construction
+WORKDIR /app
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+ARG NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
+    NEXT_TELEMETRY_DISABLED=1
+RUN npm run build && npm prune --omit=dev
+
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1
+COPY --from=construction /app/package.json ./
+COPY --from=construction /app/node_modules ./node_modules
+COPY --from=construction /app/.next ./.next
+USER node
+EXPOSE 3000
+CMD ["npx", "next", "start", "-p", "3000"]
