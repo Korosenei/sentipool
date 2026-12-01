@@ -1,0 +1,22 @@
+# Un bloc par projet : son adresse, puis le ou les conteneurs qui la servent.
+# Après une modification :  docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+
+# ---------------------------------------------------------------- SentiPool
+#   https://<adresse>/api/...  -> API FastAPI (préfixe /api retiré)
+#   https://<adresse>/...      -> interface Next.js
+sentipool.ADRESSE-IP.sslip.io {
+	encode gzip
+
+	handle_path /api/* {
+		reverse_proxy sentipool-api:8000
+	}
+
+	handle {
+		reverse_proxy sentipool-web:3000
+	}
+}
+
+# ---------------------------------------------------------------- Autre projet (modèle)
+# autreprojet.ADRESSE-IP.sslip.io {
+# 	reverse_proxy autreprojet-web:3000
+# }

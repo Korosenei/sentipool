@@ -1,0 +1,26 @@
+# Caddy commun à tous les projets du serveur : certificats HTTPS automatiques (Let's Encrypt)
+# et envoi de chaque adresse vers le bon conteneur. Seul service à occuper les ports 80 et 443.
+# À copier dans /srv/proxy/ sur le serveur, puis :  docker compose up -d
+services:
+  caddy:
+    image: caddy:2
+    container_name: proxy-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_donnees:/data
+      - caddy_config:/config
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+
+volumes:
+  caddy_donnees:
+  caddy_config:

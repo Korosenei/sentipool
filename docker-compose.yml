@@ -1,18 +1,23 @@
-# Mise en ligne de SentiPool : API, interface et serveur HTTPS.
+# SentiPool sur un serveur partagé entre plusieurs projets.
+# Ce fichier lance uniquement l'API et l'interface. Le HTTPS et la répartition des adresses
+# sont assurés par le Caddy commun (voir deploiement/proxy/), joint par le réseau Docker « proxy ».
 # Lancement sur le serveur :  docker compose up -d --build
-# Les réglages (domaine, clé secrète) sont lus dans le fichier .env (modèle : env.exemple).
+# Réglages (adresse, clé secrète) lus dans .env (modèle : env.exemple).
 services:
   api:
     build:
       context: .
       dockerfile: deploiement/Dockerfile.api
+    container_name: sentipool-api
     restart: unless-stopped
     environment:
       SENTIPOOL_BD: sqlite:////app/donnees/sentipool.db
       SENTIPOOL_SECRET: ${SENTIPOOL_SECRET:?Renseigner SENTIPOOL_SECRET dans .env}
-      SENTIPOOL_CORS: https://${DOMAINE}
+      SENTIPOOL_CORS: https://${DOMAINE:?Renseigner DOMAINE dans .env}
     volumes:
       - ./donnees:/app/donnees
+    networks:
+      - proxy
 
   web:
     build:
@@ -20,26 +25,13 @@ services:
       dockerfile: deploiement/Dockerfile.web
       args:
         NEXT_PUBLIC_API_URL: https://${DOMAINE:?Renseigner DOMAINE dans .env}/api
+    container_name: sentipool-web
     restart: unless-stopped
     depends_on:
       - api
+    networks:
+      - proxy
 
-  caddy:
-    image: caddy:2
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-    environment:
-      DOMAINE: ${DOMAINE}
-    volumes:
-      - ./deploiement/Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_donnees:/data
-      - caddy_config:/config
-    depends_on:
-      - api
-      - web
-
-volumes:
-  caddy_donnees:
-  caddy_config:
+networks:
+  proxy:
+    external: true
